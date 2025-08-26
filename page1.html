@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Página com Senha</title>
+  <style>
+    :root {
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --muted: #94a3b8;     /* slate-400 */
+      --text: #e5e7eb;      /* gray-200 */
+      --accent: #22d3ee;    /* cyan-400 */
+      --danger: #f87171;    /* red-400 */
+      --ok: #4ade80;        /* green-400 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 50% -10%, #1f2937 0%, var(--bg) 55%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .container { width: 100%; max-width: 720px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .field { display: grid; gap: 8px; }
+    label { font-size: 0.95rem; color: var(--text); }
+    .input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+    }
+    button {
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(34,211,238,0.12), rgba(34,211,238,0.06));
+      color: var(--text);
+      font-weight: 600;
+    }
+    button:hover { filter: brightness(1.05); }
+
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+    .msg { margin-top: 10px; font-size: 0.9rem; }
+    .msg.bad { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+
+    .content { display: none; margin-top: 16px; }
+    .content .box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.6;
+    }
+    .footer-note { margin-top: 16px; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CARTÃO DE LOGIN -->
+    <div id="gate" class="card">
+      <h1>Área Restrita</h1>
+      <p>Digite a senha para visualizar o conteúdo.</p>
+
+      <div class="field" style="margin-top: 10px;">
+        <label for="password">Senha</label>
+        <div class="input-row">
+          <input id="password" type="password" placeholder="Digite a senha" autocomplete="current-password" />
+          <button id="toggle">Mostrar</button>
+        </div>
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="msg bad" id="feedback" role="alert" aria-live="assertive"></div>
+        <div style="display:flex; gap:8px; margin-top: 10px;">
+          <button id="enter">Entrar</button>
+          <button id="clear">Limpar</button>
+        </div>
+      </div>
+      <div class="footer-note">⚠️ Proteção básica no navegador (client-side). Para segurança real, use restrição por e‑mail/conta no Google.</div>
+    </div>
+
+    <!-- CONTEÚDO PROTEGIDO -->
+    <div id="content" class="content">
+      <div class="card">
+        <h1>Informação Protegida</h1>
+        <div class="box" id="protected-content">
+          <h2>ELEMENTOS NATIVOS DA BOSS GT-100 — PATCH: <em>CLEAN WORSHIP</em></h2>
+          <ol>
+            <li>
+              <strong>Preamp (AMP)</strong>
+              <ul>
+                <li><strong>Type:</strong> Natural Clean (ou JC-120 Clean)</li>
+                <li><strong>Gain:</strong> 35</li>
+                <li><strong>Bass:</strong> 45</li>
+                <li><strong>Middle:</strong> 50</li>
+                <li><strong>Treble:</strong> 60</li>
+                <li><strong>Presence:</strong> 55</li>
+                <li><strong>Level:</strong> conforme o volume da banda</li>
+                <li><strong>Speaker:</strong> ON (2x12 JC-120)</li>
+                <li><strong>Mic:</strong> ON-AXIS</li>
+              </ul>
+              <p>👉 Esse amp dá brilho cristalino sem saturar.</p>
+            </li>
+            <li>
+              <strong>Compressor (FX1)</strong>
+              <ul>
+                <li><strong>Comp:</strong> ON</li>
+                <li><strong>Sustain:</strong> 40</li>
+                <li><strong>Attack:</strong> Fast</li>
+                <li><strong>Level:</strong> +5</li>
+                <li><strong>Tone:</strong> 50</li>
+              </ul>
+              <p>👉 Mantém o som uniforme, sem matar a dinâmica.</p>
+            </li>
+            <li>
+              <strong>Chorus (FX2)</strong>
+              <ul>
+                <li><strong>Type:</strong> Stereo Chorus</li>
+                <li><strong>Rate:</strong> 22</li>
+                <li><strong>Depth:</strong> 35</li>
+                <li><strong>Effect Level:</strong> 25</li>
+                <li><strong>Direct Level:</strong> 100</li>
+                <li><strong>PreDelay:</strong> 10 ms</li>
+              </ul>
+              <p>👉 Chorus leve, só para abrir o campo estéreo.</p>
+            </li>
+            <li>
+              <strong>Delay</strong>
+              <ul>
+                <li><strong>Type:</strong> Analog Delay (ou Dual Delay)</li>
+                <li><strong>Time:</strong> 480 ms</li>
+                <li><strong>Feedback:</strong> 35</li>
+                <li><strong>Effect Level:</strong> 30</li>
+                <li><strong>Hi Cut:</strong> 5.0 kHz</li>
+              </ul>
+              <p>👉 Delay principal para ambiente e textura.</p>
+            </li>
+            <li>
+              <strong>Reverb</strong>
+              <ul>
+                <li><strong>Type:</strong> Hall</li>
+                <li><strong>Time:</strong> 5.2 s</li>
+                <li><strong>Effect Level:</strong> 35</li>
+                <li><strong>Density:</strong> 8</li>
+                <li><strong>Low Cut:</strong> 150 Hz</li>
+                <li><strong>High Cut:</strong> 5.0 kHz</li>
+              </ul>
+              <p>👉 Reverb longo, profundo, mas sem embolar.</p>
+            </li>
+            <li>
+              <strong>EQ Global (se necessário)</strong>
+              <ul>
+                <li><strong>Low Gain:</strong> -2 dB (125 Hz)</li>
+                <li><strong>Mid Gain:</strong> -1 dB (800 Hz)</li>
+                <li><strong>High Gain:</strong> +3 dB (4.0 kHz)</li>
+              </ul>
+              <p>👉 Ajusta para soar mais definido no P.A.</p>
+            </li>
+            <li>
+              <strong>Assign (Control Pedal)</strong>
+              <ul>
+                <li><strong>CTL1:</strong> Delay ON/OFF</li>
+                <li><strong>CTL2:</strong> Boost EQ (Level +5 dB, High +2, Mid +1)</li>
+                <li><strong>EXP Pedal:</strong> Volume/Expression</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*********************************************************
+     * CONFIGURAÇÃO
+     * Altere a constante PASSWORD para a sua senha.
+     * Ex.: const PASSWORD = "minhaSenha123";
+     * Nota: é proteção simples (visível no código). Para algo mais forte,
+     * restrinja acesso pelo Google (compartilhamento por e‑mail).
+     *********************************************************/
+    const PASSWORD = "minhaSenha123"; // <-- troque aqui
+
+    // Opcional: dica da senha (mostra abaixo do campo). Deixe vazio para ocultar.
+    const PASSWORD_HINT = "Dica: a senha tem letras e números.";
+
+    // Limite básico de tentativas (0 = desativado)
+    const MAX_ATTEMPTS = 5;
+
+    // Texto de erro padrão
+    const ERROR_TEXT = "Senha incorreta. Tente novamente.";
+
+    // --- Código ---
+    const pwInput = document.getElementById('password');
+    const btnEnter = document.getElementById('enter');
+    const btnClear = document.getElementById('clear');
+    const btnToggle = document.getElementById('toggle');
+    const feedback = document.getElementById('feedback');
+    const hint = document.getElementById('hint');
+    const gate = document.getElementById('gate');
+    const content = document.getElementById('content');
+
+    let attempts = 0;
+
+    function unlock() {
+      const typed = pwInput.value || "";
+      if (typed === PASSWORD) {
+        gate.style.display = 'none';
+        content.style.display = 'block';
+        feedback.textContent = '';
+      } else {
+        attempts++;
+        feedback.textContent = ERROR_TEXT + (MAX_ATTEMPTS ? ` (Tentativa ${attempts}/${MAX_ATTEMPTS})` : '');
+        if (MAX_ATTEMPTS && attempts >= MAX_ATTEMPTS) {
+          pwInput.disabled = true;
+          btnEnter.disabled = true;
+          feedback.textContent = "Muitas tentativas. Aguarde e recarregue a página.";
+        }
+      }
+    }
+
+    btnEnter.addEventListener('click', unlock);
+    pwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+
+    btnClear.addEventListener('click', () => {
+      pwInput.value = '';
+      feedback.textContent = '';
+      pwInput.focus();
+    });
+
+    btnToggle.addEventListener('click', () => {
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+      btnToggle.textContent = pwInput.type === 'password' ? 'Mostrar' : 'Ocultar';
+      pwInput.focus();
+    });
+
+    if (PASSWORD_HINT) {
+      hint.textContent = PASSWORD_HINT;
+    }
+  </script>
+</body>
+</html>
