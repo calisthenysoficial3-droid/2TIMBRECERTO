@@ -80,11 +80,11 @@
   <div class="container">
     <!-- CARTÃO DE LOGIN -->
     <div id="gate" class="card">
-      <h1>Área Restrita</h1>
-      <p>Digite a senha para visualizar o conteúdo.</p>
+      <h1>CLEAN WORSHIP</h1>
+      <p>Digite seu código para visualizar o conteúdo.</p>
 
       <div class="field" style="margin-top: 10px;">
-        <label for="password">Senha</label>
+        <label for="password">Código</label>
         <div class="input-row">
           <input id="password" type="password" placeholder="Digite a senha" autocomplete="current-password" />
           <button id="toggle">Mostrar</button>
@@ -198,7 +198,7 @@
      * Nota: é proteção simples (visível no código). Para algo mais forte,
      * restrinja acesso pelo Google (compartilhamento por e‑mail).
      *********************************************************/
-    const PASSWORD = "minhaSenha123"; // <-- troque aqui
+    const PASSWORD = "B1-00"; // <-- troque aqui
 
     // Opcional: dica da senha (mostra abaixo do campo). Deixe vazio para ocultar.
     const PASSWORD_HINT = "Dica: a senha tem letras e números.";
@@ -207,7 +207,7 @@
     const MAX_ATTEMPTS = 5;
 
     // Texto de erro padrão
-    const ERROR_TEXT = "Senha incorreta. Tente novamente.";
+    const ERROR_TEXT = "Código incorreto. Tente novamente.";
 
     // --- Código ---
     const pwInput = document.getElementById('password');
@@ -259,3 +259,4 @@
   </script>
 </body>
 </html>
+
