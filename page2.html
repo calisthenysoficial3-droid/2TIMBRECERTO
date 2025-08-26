@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patch — Drive 1 Estagio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial;
+      background: radial-gradient(1200px 800px at 50% -10%, #1f2937 0%, var(--bg) 55%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .container { width: 100%; max-width: 880px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.3rem; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .box { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 14px; border: 1px solid rgba(255,255,255,0.04); }
+    pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size: 0.95rem; line-height:1.45; }
+    .small { color: var(--muted); font-size: 0.9rem; }
+    .actions { display:flex; gap:8px; margin-top:12px; }
+    button { padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:linear-gradient(180deg, rgba(34,211,238,0.08), rgba(34,211,238,0.03)); color:var(--text); cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🎛 Patch — Drive 1 Estagio</h1>
+      <p class="small">Modelo de página criado para armazenar e visualizar as configurações do patch.</p>
+
+      <div class="box" id="patch-box">
+        <pre>
+🎛 Patch –  Drive 1 Estagio
+
+Preamp (Amp Block)
+
+Tipo: Combo Crunch (ADVANCED) ou Deluxe Crunch (VINTAGE, Fender Deluxe Reverb)
+
+Gain: 25–30
+
+Level: Ajuste para volume de unidade
+
+Bass: 45–50 (não exagere no grave pra não embolar)
+
+Middle: 55–60 (deixa o timbre presente no mix)
+
+Treble: 55–60 (evite agudo estridente)
+
+Presence: 45 (natural, sem harsh)
+
+Speaker Type: Original (ou 1×12 open back se quiser mais ar)
+
+EQ Global (opcional, pós-amp)
+
+Low Cut: 80 Hz (remove subgraves embolados)
+
+High Cut: 8.5 kHz (evita digital harsh no PA ou fones)
+
++2 dB em 1.6 kHz (clareza no ataque)
+
+Comp (antes do drive)
+
+Sustain: 20–25 (bem leve, só segura dinâmica)
+
+Attack: Fast
+
+Level: 50
+(apenas para controlar picos sem tirar a dinâmica do drive)
+
+Delay
+
+Tipo: Digital Delay (ou Analog Delay se quiser mais vintage)
+
+Time: 420–480 ms (tempo médio, bom para solo e base)
+
+Feedback: 20–25 (poucas repetições, mais ambiente que eco)
+
+Level: 15–20% (delay bem “atrás”, não tomando o timbre)
+
+Hi-Cut: ~5 kHz (repetições suaves, sem embolar)
+
+Reverb
+
+Tipo: Plate ou Hall
+
+Time: 2.0–2.5 s
+
+Level: 15–18%
+(só para dar profundidade, não exagerar)
+
+Noise Suppressor
+
+Threshold: –70 dB
+
+Release: 45
+(leve, sem matar sustain)
+        </pre>
+      </div>
+
+      <div class="actions">
+        <button id="copyBtn">Copiar para a área de transferência</button>
+        <button id="downloadBtn">Baixar .txt</button>
+      </div>
+
+      <p class="small" style="margin-top:12px">Este arquivo é somente client-side. Para salvar no servidor, envie o HTML para seu host ou solicite que eu gere um arquivo .zip com este conteúdo.</p>
+    </div>
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const text = document.getElementById('patch-box').innerText.trim();
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => copyBtn.textContent = 'Copiar para a área de transferência', 1800);
+      } catch (e) {
+        alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+      }
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'patch_drive1.txt';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  </script>
+</body>
+</html>
