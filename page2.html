@@ -3,154 +3,237 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Patch — Drive 1 Estagio</title>
+  <title>Página com Senha</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --muted: #94a3b8;
-      --text: #e5e7eb;
-      --accent: #22d3ee;
+      --bg: #0f172a;        /* slate-900 */
+      --card: #111827;      /* gray-900 */
+      --muted: #94a3b8;     /* slate-400 */
+      --text: #e5e7eb;      /* gray-200 */
+      --accent: #22d3ee;    /* cyan-400 */
+      --danger: #f87171;    /* red-400 */
+      --ok: #4ade80;        /* green-400 */
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body {
       margin: 0;
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
       background: radial-gradient(1200px 800px at 50% -10%, #1f2937 0%, var(--bg) 55%);
       color: var(--text);
       display: grid;
       place-items: center;
       padding: 24px;
     }
-    .container { width: 100%; max-width: 880px; }
+    .container { width: 100%; max-width: 720px; }
     .card {
       background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 24px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
       backdrop-filter: blur(6px);
     }
-    h1 { margin: 0 0 8px; font-size: 1.3rem; }
-    p { margin: 0 0 12px; color: var(--muted); }
-    .box { background: rgba(255,255,255,0.03); border-radius: 10px; padding: 14px; border: 1px solid rgba(255,255,255,0.04); }
-    pre { white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace; font-size: 0.95rem; line-height:1.45; }
-    .small { color: var(--muted); font-size: 0.9rem; }
-    .actions { display:flex; gap:8px; margin-top:12px; }
-    button { padding:8px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.08); background:linear-gradient(180deg, rgba(34,211,238,0.08), rgba(34,211,238,0.03)); color:var(--text); cursor:pointer; }
+    h1 { margin: 0 0 8px; font-size: 1.4rem; }
+    p { margin: 0 0 16px; color: var(--muted); }
+
+    .field { display: grid; gap: 8px; }
+    label { font-size: 0.95rem; color: var(--text); }
+    .input-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      outline: none;
+    }
+    button {
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, rgba(34,211,238,0.12), rgba(34,211,238,0.06));
+      color: var(--text);
+      font-weight: 600;
+    }
+    button:hover { filter: brightness(1.05); }
+
+    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+    .msg { margin-top: 10px; font-size: 0.9rem; }
+    .msg.bad { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+
+    .content { display: none; margin-top: 16px; }
+    .content .box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 18px;
+      line-height: 1.6;
+    }
+    .footer-note { margin-top: 16px; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="card">
-      <h1>🎛 Patch — Drive 1 Estagio</h1>
-      <p class="small">Modelo de página criado para armazenar e visualizar as configurações do patch.</p>
+    <!-- CARTÃO DE LOGIN -->
+    <div id="gate" class="card">
+      <h1>🎛 Patch – Drive 1 Estagio</h1>
+      <p>Digite seu código para visualizar o conteúdo.</p>
 
-      <div class="box" id="patch-box">
-        <pre>
+      <div class="field" style="margin-top: 10px;">
+        <label for="password">Código</label>
+        <div class="input-row">
+          <input id="password" type="password" placeholder="Digite a senha" autocomplete="current-password" />
+          <button id="toggle">Mostrar</button>
+        </div>
+        <div class="hint" id="hint" aria-live="polite"></div>
+        <div class="msg bad" id="feedback" role="alert" aria-live="assertive"></div>
+        <div style="display:flex; gap:8px; margin-top: 10px;">
+          <button id="enter">Entrar</button>
+          <button id="clear">Limpar</button>
+        </div>
+      </div>
+      <div class="footer-note">⚠️ Proteção básica no navegador (client-side). Para segurança real, use restrição por e‑mail/conta no Google.</div>
+    </div>
+
+    <!-- CONTEÚDO PROTEGIDO -->
+    <div id="content" class="content">
+      <div class="card">
+        <h1>Configurações do Patch</h1>
+        <div class="box" id="protected-content">
+<pre>
 🎛 Patch –  Drive 1 Estagio
 
-Preamp (Amp Block)
+Pré-Gain / Drive
 
-Tipo: Combo Crunch (ADVANCED) ou Deluxe Crunch (VINTAGE, Fender Deluxe Reverb)
+Amp model: Escolhido para timbrar limpo e responsivo (vamos considerar como base a GT-100: “NATURAL CLEAN” do ADVANCED)
 
-Gain: 25–30
+Gain: 20–25 (levemente saturado, reage à intensidade da palhetada)
 
-Level: Ajuste para volume de unidade
+Level / Volume: 50–55
 
-Bass: 45–50 (não exagere no grave pra não embolar)
+Bass: 45 (mantém grave limpo, sem embolar)
 
-Middle: 55–60 (deixa o timbre presente no mix)
+Middle: 55–60 (clareza na presença do acorde)
 
-Treble: 55–60 (evite agudo estridente)
+Treble: 55–60 (brilho sem estridência)
 
-Presence: 45 (natural, sem harsh)
+Presence: 45–50 (ar natural, sem harsh)
 
-Speaker Type: Original (ou 1×12 open back se quiser mais ar)
+Compressor (antes do drive)
 
-EQ Global (opcional, pós-amp)
-
-Low Cut: 80 Hz (remove subgraves embolados)
-
-High Cut: 8.5 kHz (evita digital harsh no PA ou fones)
-
-+2 dB em 1.6 kHz (clareza no ataque)
-
-Comp (antes do drive)
-
-Sustain: 20–25 (bem leve, só segura dinâmica)
+Sustain: 20–25
 
 Attack: Fast
 
 Level: 50
-(apenas para controlar picos sem tirar a dinâmica do drive)
+(suaviza picos de palhetada sem perder dinâmica)
+
+EQ Global (após o drive)
+
+Low Cut: 80 Hz
+
+High Cut: 8 kHz
+
+Mid Boost: +2 dB em 1.6 kHz (clareza e definição do toque)
 
 Delay
 
-Tipo: Digital Delay (ou Analog Delay se quiser mais vintage)
+Tipo: Digital Delay (simples e limpo)
 
-Time: 420–480 ms (tempo médio, bom para solo e base)
+Time: 450 ms
 
-Feedback: 20–25 (poucas repetições, mais ambiente que eco)
+Feedback: 22
 
-Level: 15–20% (delay bem “atrás”, não tomando o timbre)
+Level: 18%
 
-Hi-Cut: ~5 kHz (repetições suaves, sem embolar)
+Hi-Cut: 5 kHz
+(delay discreto, criando profundidade sem embolar o som)
 
 Reverb
 
-Tipo: Plate ou Hall
+Tipo: Plate
 
-Time: 2.0–2.5 s
+Time: 2.3 s
 
-Level: 15–18%
-(só para dar profundidade, não exagerar)
+Level: 16%
+(profundo, mas natural, dá sensação de espaço sem mascarar a guitarra)
 
-Noise Suppressor
+Noise Gate
 
 Threshold: –70 dB
 
 Release: 45
-(leve, sem matar sustain)
-        </pre>
-      </div>
+(só remove chiado, sem cortar sustain)
 
-      <div class="actions">
-        <button id="copyBtn">Copiar para a área de transferência</button>
-        <button id="downloadBtn">Baixar .txt</button>
-      </div>
+🎸 Como vai soar
 
-      <p class="small" style="margin-top:12px">Este arquivo é somente client-side. Para salvar no servidor, envie o HTML para seu host ou solicite que eu gere um arquivo .zip com este conteúdo.</p>
+Palhetada suave → limpo cristalino, com presença e corpo.
+
+Palhetada mais intensa → leve drive quente, orgânico, que responde à dinâmica do toque.
+
+Delay e reverb ficam no fundo, criando ambiência típica do estilo Duda Andrade, sem comprometer clareza e definição.
+</pre>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const copyBtn = document.getElementById('copyBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const text = document.getElementById('patch-box').innerText.trim();
+    const PASSWORD = "B1-00"; // <-- troque aqui
+    const PASSWORD_HINT = "Dica: a senha tem letras e números.";
+    const MAX_ATTEMPTS = 5;
+    const ERROR_TEXT = "Código incorreto. Tente novamente.";
 
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(text);
-        copyBtn.textContent = 'Copiado!';
-        setTimeout(() => copyBtn.textContent = 'Copiar para a área de transferência', 1800);
-      } catch (e) {
-        alert('Não foi possível copiar automaticamente. Selecione e copie manualmente.');
+    const pwInput = document.getElementById('password');
+    const btnEnter = document.getElementById('enter');
+    const btnClear = document.getElementById('clear');
+    const btnToggle = document.getElementById('toggle');
+    const feedback = document.getElementById('feedback');
+    const hint = document.getElementById('hint');
+    const gate = document.getElementById('gate');
+    const content = document.getElementById('content');
+
+    let attempts = 0;
+
+    function unlock() {
+      const typed = pwInput.value || "";
+      if (typed === PASSWORD) {
+        gate.style.display = 'none';
+        content.style.display = 'block';
+        feedback.textContent = '';
+      } else {
+        attempts++;
+        feedback.textContent = ERROR_TEXT + (MAX_ATTEMPTS ? ` (Tentativa ${attempts}/${MAX_ATTEMPTS})` : '');
+        if (MAX_ATTEMPTS && attempts >= MAX_ATTEMPTS) {
+          pwInput.disabled = true;
+          btnEnter.disabled = true;
+          feedback.textContent = "Muitas tentativas. Aguarde e recarregue a página.";
+        }
       }
+    }
+
+    btnEnter.addEventListener('click', unlock);
+    pwInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
+
+    btnClear.addEventListener('click', () => {
+      pwInput.value = '';
+      feedback.textContent = '';
+      pwInput.focus();
     });
 
-    downloadBtn.addEventListener('click', () => {
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'patch_drive1.txt';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+    btnToggle.addEventListener('click', () => {
+      pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+      btnToggle.textContent = pwInput.type === 'password' ? 'Mostrar' : 'Ocultar';
+      pwInput.focus();
     });
+
+    if (PASSWORD_HINT) {
+      hint.textContent = PASSWORD_HINT;
+    }
   </script>
 </body>
 </html>
